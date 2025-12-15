@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;500;900&display=swap" rel="stylesheet">
+    <title>Starbucks</title>
+</head>
+
+<style>
+    @charset "UTF-8";
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;500;900&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        padding-top: 20px;
+        padding-right: 100px;
+        padding-left: 100px;
+        background-image: url("imagem/fundo.jpg");
+        background-position: center;
+        background-size: cover;
+        overflow: hidden;
+    }
+
+    .conteudo {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .caixa-texto {
+        width: 600px;
+        color: white;
+    }
+
+    .caixa-imagem {
+        width: 600px;
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 128px;
+    }
+
+    .menu {
+        display: flex;
+        justify-content: center;
+        margin-top: -110px;
+    }
+
+    h2 {
+        color: white;
+        font-size: 60px;
+        font-weight: 500;
+    }
+
+    span {
+        color: #017143;
+        font-size: 70px;
+        font-weight: 900;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    button {
+        background: #017143;
+        color: white;
+        border-radius: 40px;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        margin-top: 20px;
+
+    }
+
+    .logo {
+        width: 80px;
+    }
+
+    .starbucks {
+        width: 360px;
+    }
+
+    .botao-menu {
+        width: 60px;
+        transition: 1s;
+        cursor: pointer;
+        margin: 8px;
+        margin-bottom: 40px;
+    }
+
+    .botao-menu:hover {
+        transform: translateY(-25px);
+    }
+
+    .circulo {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #017143;
+        top: 0;
+        left: 0;
+        clip-path: circle(668px at right 800px);
+        z-index: -1;
+    }
+</style>
+
+<body>
+
+    <div class="circulo"></div>
+
+    <img src="./imagem/logo.png" class="logo">
+
+    <div class="conteudo">
+
+        <div class="caixa-texto">
+            <h2>It's not just Coffee <br>
+                It's <span>Starbucks</span></h2>
+            <p><strong>Starbucks</strong> é uma empresa multinacional norte-americana, com a maior cadeia de cafeterias
+                do mundo. Tem sua sede na cidade de Seattle, estado de Washington. A companhia criou seu nome inspirada
+                em parte pelo personagem Starbuck, do livro Moby Dick, e seu logotipo é um entalhe escandinavo do século
+                XVI de uma sereia com duas caudas.</p>
+            <a href="https://www.starbucks.com.br/" target="_blank"><button>clique aqui!</button></a>
+        </div>
+
+        <div class="caixa-imagem">
+            <img src="imagem/img1.png" class="starbucks">
+        </div>
+
+    </div>
+
+    <div class="menu">
+        <img src="imagem/thumb1.png" class="botao-menu" onclick="trocaimagem('./imagem/img1.png'); trocacor('#017143')">
+        <img src="imagem/thumb2.png" class="botao-menu" onclick="trocaimagem('./imagem/img2.png'); trocacor('#eb7495')">
+        <img src="imagem/thumb3.png" class="botao-menu" onclick="trocaimagem('./imagem/img3.png'); trocacor('#d752b1')">
+    </div>
+
+
+</body>
+<script>
+    let imagem = document.querySelector(".starbucks")
+    let circulo = document.querySelector(".circulo")
+
+
+    function trocaimagem(endereco) {
+        imagem.src = endereco
+    }
+    function trocacor(cor) {
+        circulo.style.background = cor
+
+    }
+
+</script>
+
+</html>
